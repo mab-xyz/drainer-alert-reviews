@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "chain_id": 1,
+  "reviews": [
+    {
+      "chain_id": 1,
+      "address": "0xc92e8bdf79f0507f65a392b0ab4667716bfe0110",
+      "runtime_sha256": "0x9e4d3645b3f2d8389dda9f08527fa5587e28e7a6c8aca2eab5a3ef7122897528",
+      "codehash": "0x500097799c1379a3728ed70b17de4132de2c07f6937b041c361deaade22b6a5e",
+      "verdict": "excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "CoW Protocol GPv2VaultRelayer. It pulls tokens only when called by its immutable creator, GPv2Settlement (0x9008d19f58aabd9ed0d60971565aa8510560ab41). The settlement pulls only from the owner recovered from each trade's order (EIP-712 or eth_sign signature, ERC-1271, or an on-chain pre-signature by the owner) and rejects interactions that target the relayer. Neither contract is upgradeable.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0xc92e8bdf79f0507f65a392b0ab4667716bfe0110?fields=all",
+        "https://sourcify.dev/server/v2/contract/1/0x9008d19f58aabd9ed0d60971565aa8510560ab41?fields=all",
+        "https://github.com/cowprotocol/contracts"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0x000000005c84f8fd50b21cac312528a64437030e",
+      "runtime_sha256": "0x91d278eed4489e727fa971fa851c88cb28a62504d48c0e15b3c9af9df7fbbc74",
+      "codehash": "0xba697585ba58ba66ebd095ab4c7f980ed42ad115b2e3bb9b5b9bdf167bf08b1b",
+      "verdict": "excepted",
+      "rules": [
+        "paid_action_without_return"
+      ],
+      "reason": "Uniswap Calibur EIP-7702 / ERC-4337 account implementation (CaliburEntry). The payable execute functions run only for the account itself or a key it registered, or for a batch it signed. The privileged ETH withdrawal the rule sees is validateUserOp paying the EntryPoint the prefund of a user-signed operation. The ETH stays with the delegating account.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x000000005c84f8fd50b21cac312528a64437030e?fields=all",
+        "https://github.com/Uniswap/calibur"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0xee39678386f5bfc68df2c65656ec8e23f60063b5",
+      "runtime_sha256": "0xf1f38be5dd06d358ef10a9010c1b52388094c454ae2b594351c124196c631df2",
+      "codehash": "0xf15a07c54ab3420101c38795fc919a27ffb05f1a0049070ba3b8f10bae32af97",
+      "verdict": "not_excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "ERC1967Proxy whose implementation at review (0xaea61a825fac9e925a8bc34b762ee0094f7e4986) has no publicly verified source, and the contract has no public identity (Sourcify, GitHub code search and a web search on 2026-12-11). The pull of third-party tokens stands unexplained.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0xee39678386f5bfc68df2c65656ec8e23f60063b5?fields=all"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0x40aa958dd87fc8305b97f2ba922cddca374bcd7f",
+      "runtime_sha256": "0xb7a42c1c65ed0b591fad1c32c22823e41c2e94caa431594851bbab03798d4161",
+      "codehash": "0xe8711c5f0fe7f3c28078140bb97b65aa015a58c06c14bad5abffa44f00f1ddf5",
+      "verdict": "not_excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "OKX DEX TokenApprove. claimTokens moves any approver's tokens for the address stored in tokenApproveProxy. owner() is an externally owned account (0xace2b3e7c752d5debca72210141d464371b3b9b1 at review) that can set tokenApproveProxy to any address with setApproveProxy: one key can redirect every approval given to this contract. This is not hypothetical: on 2023-12-12 a compromised admin key was used to steal about 2.4M USD from wallets that had approved this contract, through claimTokens.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x40aa958dd87fc8305b97f2ba922cddca374bcd7f?fields=all",
+        "https://github.com/okxlabs/Web3-DEX-Router-EVM-V1/blob/main/DEPLOYMENT.md",
+        "https://github.com/tayvano/lazarus-bluenoroff-research/blob/main/hacks-and-thefts/okx_dex.md"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0x1e0049783f008a0085193e00003d00cd54003c71",
+      "runtime_sha256": "0xb2cbd17aa40e4c1d60bb3ab4995d031dca635eadf73b02b526a205cb90e42ea9",
+      "codehash": "0x069efdc9b946a332dce9951324fa197268e3ff0e00e44c6bf36049fc53113a41",
+      "verdict": "excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "OpenSea Seaport Conduit. Any open channel can move any approver's tokens. The channels open at review are Seaport 1.5 (0x00000000000000adc04c56bf30ac9d3c0aaf14dc) and Seaport 1.6 (0x0000000000000068f116a894984e2db1123eb395), which transfer an offerer's items only with the offerer's EIP-712 signature or when the offerer is the caller, and TransferHelper (0x0000000000c2d145a2526bd8c716263bfebe1a72), which transfers only from msg.sender. The conduit owner (0x00d132a69d773c838080dc4fa478388f, owned by a 5-of-7 Safe at review) can open more channels: this review applies only while ConduitController.getChannels returns exactly these three. Residual risk: a channel opened later can use approvals given today.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x1e0049783f008a0085193e00003d00cd54003c71?fields=all",
+        "https://sourcify.dev/server/v2/contract/1/0x0000000000000068f116a894984e2db1123eb395?fields=all",
+        "https://sourcify.dev/server/v2/contract/1/0x0000000000c2d145a2526bd8c716263bfebe1a72?fields=all",
+        "https://sourcify.dev/server/v2/contract/1/0x00000000f9490004c11cef243f5400493c00ad63?fields=all",
+        "https://github.com/ProjectOpenSea/seaport",
+        "https://github.com/ProjectOpenSea/opensea-sdk/blob/main/src/constants.ts"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700,
+      "pinned_calls": [
+        {
+          "to": "0x00000000f9490004c11cef243f5400493c00ad63",
+          "data": "0x8b9e028b0000000000000000000000001e0049783f008a0085193e00003d00cd54003c71",
+          "returns": "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000adc04c56bf30ac9d3c0aaf14dc0000000000000000000000000000000000c2d145a2526bd8c716263bfebe1a720000000000000000000000000000000000000068f116a894984e2db1123eb395",
+          "meaning": "ConduitController.getChannels(conduit) = [Seaport 1.5, TransferHelper, Seaport 1.6]"
+        }
+      ]
+    },
+    {
+      "chain_id": 1,
+      "address": "0x7156b23feaf295e109d69148665bff737809cea4",
+      "runtime_sha256": "0xed71845b59ee4e8c2eb65213bd15dba2efb6df061b08fd32ca72804b4796412a",
+      "codehash": "0x7bab26178e02c8da54e7b2238813d87e768d372b150a50bf688e565f942a27e2",
+      "verdict": "not_excepted",
+      "rules": [
+        "paid_action_without_return",
+        "operator_arbitrary_execution"
+      ],
+      "reason": "No publicly verified source and no public identity (Sourcify, GitHub code search and a web search on 2026-12-11). The payable entry that gives the caller nothing back stands unexplained.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x7156b23feaf295e109d69148665bff737809cea4?fields=all"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0x6c0ad82f9721a6dc986381d19338601a2e6370e5",
+      "runtime_sha256": "0xd51333a65d00a10fc55ab8b389ec26f679e484a3d530a8d39538f385377536da",
+      "codehash": "0x55c289f929ca36bffafd2d55408a90704751ded639d05c22b0a5c4f09dbcd725",
+      "verdict": "excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "SwapKit SKTokenTransferProxy. transferTokens requires from == tx.origin: it moves tokens only from the account that signed the current transaction, whichever executor calls it.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x6c0ad82f9721a6dc986381d19338601a2e6370e5?fields=all",
+        "https://github.com/vultisig/vultisig-android"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0x72faebf58a62e33c044c37d8d973a961633ea294",
+      "runtime_sha256": "0x82aeede31f1ec46dcb98baff728645103bba2c2a74a6b167c5c07fb0ed9154dd",
+      "codehash": "0x7e60258c85e2ae83d4214900642e66457c39faece408f03488ca8f15f05a4913",
+      "verdict": "excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "LayerZero TransferDelegate, created by LZMultiCall (0xacddac6c77318b615f7f6fb9bb67c6833e9c05f1), whose verified source contains it. delegateTransferFrom accepts calls only from that immutable LZMultiCall, which forwards a transfer only when its from is msg.sender or the signer of an EIP-712 message it verified (with nonce and expiry). Neither contract is upgradeable.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0xacddac6c77318b615f7f6fb9bb67c6833e9c05f1?fields=all",
+        "https://github.com/stargate-protocol/stargate-v2",
+        "https://github.com/mytonwallet-org/mytonwallet/blob/master/src/api/chains/evm/layerzero/deployments.json"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0x066d10e240999aea6798b2e2ca0bdac2923cbdff",
+      "runtime_sha256": "0x9cd6560e9e648e8d9b1ed97bb9efc6397b0df36bf9dd23677c3b659b40619667",
+      "codehash": "0x73cec7e32d1fc0b564e27fe5cda3797ada59714606fa9797efb49bd4e6bab015",
+      "verdict": "not_excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "TransparentUpgradeableProxy (the nFALCON vault in Plume's public nest-protocol deployment files). Its implementation at review (0x3673a83509d7926590667370c88be8e2181bee84) has no publicly verified source, and its ProxyAdmin (0x65ad9f657efde23c99a1a1d7a726d287badcd7ee, owned by contract 0x34e8bb9e0fa50d63bfca1d8e83ddba0d9fd5c062) can replace it.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x066d10e240999aea6798b2e2ca0bdac2923cbdff?fields=all",
+        "https://github.com/plumenetwork/nest-protocol"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0x31744acae97ddaf51e4dd103d8592646e19714e7",
+      "runtime_sha256": "0xc8e0ccac3a4ca452ed64e9373091ba861dc8294f348c3bb353a38ea6f7ea6b6c",
+      "codehash": "0xcb69e077dff7277557381d86287b71716085ab3774c5b0bd9f117c69192f57b2",
+      "verdict": "not_excepted",
+      "rules": [
+        "paid_action_without_return"
+      ],
+      "reason": "BankDeposit. deposit forwards the ETH to an immutable hot wallet and only emits an event naming an off-chain account (sorareAddress). The payer gets nothing back on chain; crediting is an off-chain promise, which this list does not vouch for.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x31744acae97ddaf51e4dd103d8592646e19714e7?fields=all"
+      ],
+      "reviewed": "2026-12-11",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26598700
+    }
+  ]
+}
