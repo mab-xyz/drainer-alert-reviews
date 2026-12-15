@@ -194,6 +194,42 @@
       "reviewed": "2026-12-11",
       "reviewer": "mab.xyz",
       "reviewed_at_block": 26598700
+    },
+    {
+      "chain_id": 1,
+      "address": "0x111111125421ca6dc452d289314280a0f8842a65",
+      "runtime_sha256": "0x25ed432292a03b29a9833444092ed36fca80cf3b9d7a04bd05db9351f5b2bbcf",
+      "codehash": "0xa5a286be4b80006cc547d7e899871aa01a0e0551e2a509233375405f92098c2f",
+      "verdict": "excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "1inch Aggregation Router V6, not a proxy. The flagged functions are fillContractOrder (0xcc713a04) and fillContractOrderArgs (0x56a75868). They move the maker asset from order.maker only after the maker contract accepts the order hash through ERC-1271 isValidSignature on the first fill; later fills are bounded by the remaining amount recorded for that signed order hash, and the taker asset comes from msg.sender. Every other pull in the router (swap, unoswap, clipperSwap, ordinary order fills) takes from msg.sender or from a signer whose signature is checked on chain. The owner can only pause the router and rescue tokens held by the router itself.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x111111125421ca6dc452d289314280a0f8842a65?fields=all",
+        "https://github.com/1inch/limit-order-protocol"
+      ],
+      "reviewed": "2026-12-15",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26634167
+    },
+    {
+      "chain_id": 1,
+      "address": "0x0000000000001ff3684f28c67538d4d072c22734",
+      "runtime_sha256": "0x19f7b3f5410204f7deb3ff7c19bd8cb97a84fecf8c4afeb412fefd84f6867877",
+      "codehash": "0x99f5e8edaceacfdd183eb5f1da8a7757b322495b80cf7928db289a1b1a09f799",
+      "verdict": "excepted",
+      "rules": [
+        "third_party_asset_pull"
+      ],
+      "reason": "0x AllowanceHolder (Cancun build), not a proxy, no owner or admin. The flagged transferFrom (0x15dacbea) spends only an ephemeral allowance in transient storage, keyed by (operator, owner, token), that the token owner sets by calling exec itself (the sender is msg.sender, or the ERC-2771 suffix only when the contract calls itself). The allowance lives for the owner's own transaction and is zeroed right after exec when the owner is not tx.origin. exec refuses to call a target that answers ERC-20 balanceOf, so the approvals it holds cannot be spent by forwarding calldata to a token.",
+      "evidence": [
+        "https://sourcify.dev/server/v2/contract/1/0x0000000000001ff3684f28c67538d4d072c22734?fields=all",
+        "https://github.com/0xProject/0x-settler"
+      ],
+      "reviewed": "2026-12-15",
+      "reviewer": "mab.xyz",
+      "reviewed_at_block": 26634167
     }
   ]
 }
