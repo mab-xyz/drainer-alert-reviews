@@ -32,6 +32,11 @@ A consumer should apply an `excepted` review only when all three conditions hold
 
 Each review describes the contract at `reviewed_at_block`. It is not an audit and not a guarantee.
 
+## Scams
+[`scams/`](scams/) has one document per contract that takes its users' money, with the on-chain evidence and how to check it. They are written with AI assistance, are not part of `reviews.json`, and follow none of its rules.
+- [`0x612c952a…`](scams/0x612c952a8b960fc9d5946f654007ad18af589803.md), [`0x028e7983…`](scams/0x028e79836a55a162502638cf98a4a53500b47d67.md), [`0x68fc3b92…`](scams/0x68fc3b92a3cd1cced06a93e6930bf0d1715d7573.md): fake trading bots, with [98 contracts of the same two operations](scams/fake-bot-contracts.csv).
+- [`0x30503149…`](scams/0x305031494368a9944444a44dc7c2e542a6e6884e.md), [`0xe060ee0b…`](scams/0xe060ee0b7259658801f9ac32ed6876d7e0c5342c.md): suspected USDT approval drainers.
+
 ## License
 - Non-commercial use: [CC BY-NC 4.0](LICENSE).
 - Commercial use needs a paid license: see [COMMERCIAL.md](COMMERCIAL.md).
